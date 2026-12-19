@@ -1,0 +1,393 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le casse du siècle — Ma bibliothèque de notes</title><meta name="description" content="Une « enquête » en forme de procès : où passe l&#x27;argent des impôts, qui sont les « coupables » selon l&#x27;autrice, et les 15 solutions qu&#x27;elle propose.">
+<style>
+:root{--bg:#f3f4f7;--card:#fff;--ink:#14161c;--muted:#5b6070;--accent:#4f46e5;--line:#e4e6ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 80px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.top a.home{text-decoration:none;font-size:22px}
+.top .name{font-weight:700;color:var(--muted)}
+/* accueil */
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:20px}
+.tools input{flex:1 1 260px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.sort{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px}
+.sort button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+.sort button.on{background:#e8e7ff;border-color:#c7c4ff;color:#2d27a8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.book{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #1b1f3b14;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.book:hover{transform:translateY(-3px);box-shadow:0 8px 22px #1b1f3b22}
+.book .cv{background:#f7f7fa;display:flex;justify-content:center;padding:16px 16px 8px;height:240px}
+.book .cv img{height:100%;width:auto;box-shadow:0 2px 8px #0003}
+.book .meta{padding:12px 16px 16px}
+.book h2{font-size:17px;line-height:1.3;margin:0 0 4px}
+.book .au{color:var(--muted);font-size:15px}
+.book .yr{color:var(--accent);font-size:13px;margin-top:2px}
+.book .go{color:var(--accent);font-size:22px;margin-top:6px}
+.empty{color:var(--muted);text-align:center;padding:30px;display:none}
+/* livre */
+.hero{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #1b1f3b14;padding:22px;display:flex;gap:24px;align-items:flex-start;margin-bottom:20px}
+.hero img{width:170px;height:auto;box-shadow:0 3px 12px #0003;flex:none}
+.hero h1{margin:6px 0 4px;font-size:30px;line-height:1.2}
+.hero .au{font-size:19px;color:var(--muted)}
+.hero .yr{color:var(--accent);font-size:14px;margin:4px 0 14px}
+.hero .actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{background:#f0f0ff}
+.toc{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #1b1f3b14;padding:16px 22px;margin-bottom:20px}
+.toc b{display:block;margin-bottom:6px}
+.toc ol{margin:0;padding-left:0;list-style:none;columns:2;column-gap:30px}
+.toc li{break-inside:avoid;margin:3px 0;font-size:15.5px}
+article{background:var(--card);border-radius:14px;box-shadow:0 2px 12px #1b1f3b14;padding:10px 34px 34px}
+article h2{font-size:25px;line-height:1.25;margin:2em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}
+article h2:first-child{border-top:0;margin-top:1em}
+article h3{font-size:20px;margin:1.5em 0 .3em}
+article p{margin:.8em 0}
+article ul,article ol{padding-left:24px}
+article li{margin:.55em 0}
+article table{border-collapse:collapse;width:100%;margin:1em 0;font-size:15.5px}
+article th,article td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+article th{background:#f0f0fb}
+article tr:nth-child(even) td{background:#fafafd}
+article blockquote{border-left:4px solid var(--accent);margin:1em 0;padding:.2em 1em;color:#33384a;background:#f7f7ff;border-radius:0 8px 8px 0}
+.intro{background:#f4f3ff;border:1px solid #dcd9ff;border-radius:12px;padding:6px 22px 14px;margin:.6em 0 1em}
+.intro h2{border:0!important;margin:.7em 0 .2em!important}
+.up{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--accent);font-size:22px;box-shadow:0 3px 14px #0003;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.up.show{opacity:1;pointer-events:auto}
+footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:30px}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .hero{flex-direction:column;align-items:center;text-align:center}
+  .hero img{width:140px}
+  article{padding:4px 16px 24px}
+  .toc ol{columns:1}
+  article table{display:block;overflow-x:auto}
+}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .wrap{padding:0;max-width:none}
+  .top,.up,.actions,.toc,footer{display:none!important}
+  .hero,article{box-shadow:none;border-radius:0;padding:0}
+  .hero{margin-bottom:12pt}
+  .hero img{width:90px}
+  article h2{break-after:avoid;border-top:0}
+  article tr,article li{break-inside:avoid}
+  .intro{background:#fff;border-color:#999}
+  a{color:inherit;text-decoration:none}
+}
+</style></head><body><div class="wrap"><div class="top"><a class="home" href="index.html" title="Bibliothèque">📚</a><span class="name">Ma bibliothèque de notes</span></div><section class="hero"><img src="img/knafo-le-casse-du-siecle.jpg" alt="Couverture"><div><h1>Le casse du siècle</h1><div class="au">Sarah Knafo</div><div class="yr">2026</div><div class="actions"><button class="btn" onclick="window.print()">🖨️ Imprimer / PDF</button><a class="btn" href="index.html">📚 Tous les livres</a></div></div></section><nav class="toc"><b>Sommaire</b><ol><li><a href="#s1">En deux mots (à lire en premier)</a></li><li><a href="#s2">Les points clés, chacun avec son exemple</a></li><li><a href="#s3">1. La scène du crime : la fiche de paie</a></li><li><a href="#s4">2. Les trois lois de l&#x27;enquêteur</a></li><li><a href="#s5">3. La victime : le contribuable</a></li><li><a href="#s6">4. Les preuves : quatre « affaires » concrètes</a></li><li><a href="#s7">5. Le préjudice : ce qu&#x27;on a perdu sans le voir</a></li><li><a href="#s8">6. Les suspects écartés (neuf fausses pistes)</a></li><li><a href="#s9">7. L&#x27;audience : six accusés</a></li><li><a href="#s10">8. Les complices : école, université, médias</a></li><li><a href="#s11">9. La défense : six objections et leurs réponses</a></li><li><a href="#s12">10. Le verdict</a></li><li><a href="#s13">Les 15 affaires et leurs résolutions en un coup d&#x27;œil</a></li><li><a href="#s14">Concepts clés en un coup d&#x27;œil</a></li><li><a href="#s15">Mise en pratique</a></li><li><a href="#s16">Idées marquantes à retenir</a></li></ol></nav><article><div class="intro"><h2 id="s1">En deux mots (à lire en premier)</h2>
+<p>Sarah Knafo a été magistrate à la Cour des comptes, l'institution qui vérifie comment l'État dépense l'argent public. Elle est aujourd'hui eurodéputée et engagée en politique (parti Reconquête, à droite). <em>Le casse du siècle</em> est son premier livre, sorti en 2026. C'est un livre d'opinion : il défend une thèse, avec ses chiffres et ses solutions. Dans tout ce résumé, les chiffres, les causes et les solutions sont ceux de l'autrice.</p>
+<p>Sa thèse tient en une phrase : la France prélève près de la moitié de la richesse qu'elle produit (impôts, taxes, cotisations), pourtant les services publics (hôpital, école, police, justice) se dégradent et la dette explose. Donc l'argent « disparaît » quelque part. Pour elle, c'est un « casse » : légal, voté par le Parlement, étalé sur quarante ans, sans chef d'orchestre ni complot. C'est une accumulation de décisions, de renoncements et de calculs politiques que personne n'a voulu arrêter.</p>
+<p>Le livre est construit comme une enquête policière puis un procès. Partie 1, « l'instruction » : on regarde la fiche de paie comme une scène de crime, on suit l'argent, on écarte les fausses pistes. Partie 2, « l'audience » : six « accusés » (la bureaucratie, la dépense publique, les élus clientélistes, le nombre de fonctionnaires, les normes, le système social) et des « complices » (école, université, médias). Partie 3, « la défense » : six objections (« vous n'y arriverez pas », « Bruxelles nous empêchera », etc.) et ses réponses. À la fin de chaque dossier, elle propose une « résolution » : quinze au total. Son idée centrale : <strong>dépenser moins pour taxer moins</strong>, afin que les gens gardent plus de leur salaire.</p>
+</div><h2 id="s2">Les points clés, chacun avec son exemple</h2>
+<ul>
+<li><strong>La fiche de paie cache la vraie somme que vous coûtez.</strong> Exemple : Nicolas Durand, salarié au salaire médian (la moitié des Français gagne moins, l'autre moitié plus), reçoit 2 079 € nets par mois. Son employeur paie en réalité 3 922 € pour l'employer. Selon l'autrice, la différence (1 842 €, soit 47 %) est prélevée en route par l'État et la Sécurité sociale. Sur une carrière, cela représente plus d'un million d'euros.</li>
+<li><strong>« L'argent public n'existe pas : c'est votre argent. »</strong> L'État n'a pas de ressources propres, tout vient des impôts. Donc le niveau réel de vos impôts est le niveau de la dépense publique (idée de l'économiste Milton Friedman). Exemple : en 2025, l'État a dépensé 1 714 milliards d'euros, soit 4,7 milliards par jour.</li>
+<li><strong>Plus de moyens ne donne pas de meilleurs résultats.</strong> Exemple : le budget de l'Éducation nationale a augmenté de 20 % entre 2018 et 2024 (87 milliards), alors que le nombre d'élèves du public a baissé de 300 000. Elle cite le Sénat : en 1987, 75 % des élèves de CM2 savaient poser une division, contre à peine 33 % en 2017.</li>
+<li><strong>Une grande partie de l'argent s'arrête en route.</strong> Exemple : sur les 439 € par mois que Nicolas verse pour sa santé, elle calcule que seulement un tiers environ arrive jusqu'aux soins eux-mêmes. Le reste est absorbé par la collecte, la gestion, les agences, les tâches administratives et la fraude.</li>
+<li><strong>Les « coupables » habituels ne suffisent pas.</strong> Elle écarte une à une les explications simples : les milliardaires (même en prenant toute la fortune des trois plus riches, 195 milliards, on ne couvrirait pas une année de déficit, 170 milliards), le marché, les retraités, l'Europe, la mondialisation, l'immigration seule, la conjoncture, le président, les Français eux-mêmes.</li>
+<li><strong>Les vrais responsables sont un système.</strong> Selon elle : une bureaucratie qui se développe pour elle-même, une dépense publique jamais freinée, des élus qui arrosent leur clientèle électorale, un nombre excessif de fonctionnaires hors missions essentielles, une inflation de règles, et un système d'aides qui rend parfois le travail moins rentable que l'inactivité.</li>
+<li><strong>Ce qu'on ne voit pas coûte aussi.</strong> Exemple : la dette française (3 500 milliards d'euros) coûte déjà 65 milliards d'euros d'intérêts par an, soit environ 970 € par habitant, nourrissons compris. Elle compare cela à une boule de neige, et non à une « bombe à retardement ».</li>
+<li><strong>Sa méthode : jugez sur les résultats, pas sur les moyens.</strong> Elle appelle « religion des moyens » le réflexe d'un ministre qui se vante d'avoir augmenté son budget plutôt que d'avoir obtenu moins de délinquance ou de meilleurs soins.</li>
+<li><strong>Sa solution phare : supprimer la CSG sur les revenus du travail.</strong> La CSG est un impôt prélevé sur les salaires. Pour Nicolas, ce serait environ 247 € de plus par mois, soit une hausse de revenu d'environ 10 % pour tous ceux qui travaillent. Elle estime que cela coûterait 87,5 milliards par an et que des économies de 130 milliards, qu'elle chiffre, permettraient de la financer.</li>
+<li><strong>Elle veut faire passer ses réformes par référendum.</strong> Pour contourner les blocages (hauts fonctionnaires, juges, grèves, Bruxelles), elle propose de soumettre les grandes ruptures au vote direct des Français dans les premiers mois du mandat.</li>
+</ul>
+<h2 id="s3">1. La scène du crime : la fiche de paie</h2>
+<p><strong>L'idée.</strong> Chaque mois, une feuille de papier banale prouve selon elle un « vol légal » : le bulletin de salaire. On le range sans le lire, car il est illisible : plusieurs colonnes, des sigles, des taux. L'autrice affirme qu'il existe 1,7 milliard de combinaisons possibles pour calculer un salaire en France.</p>
+<p><strong>L'exemple.</strong> Nicolas Durand, 2 079 € nets. Elle remet son bulletin « à l'endroit » en deux chiffres : en haut, ce que l'employeur paie vraiment (3 922 €) ; en bas, ce qui arrive sur le compte (2 079 €). Entre les deux, des postes qu'elle regroupe : santé 439 €, retraite 876 €, famille 121 €, chômage 118 €, accidents du travail 41 €, « autres contributions » 172 €, impôt sur le revenu 76 €. Elle dénonce aussi la séparation en deux colonnes (cotisations « salariales » et « patronales ») : pour elle, c'est artificiel, car les deux sont prélevées sur le fruit du même travail. </p>
+<p><strong>Ce qu'elle en tire.</strong> Des rendements qu'elle juge absurdes :
+- <strong>Retraite :</strong> Nicolas verserait 876 € par mois, pour une pension d'environ 1 500 € nets, à peine 500 € de plus que le minimum vieillesse que touche quelqu'un qui n'a jamais cotisé.
+- <strong>Allocations familiales :</strong> avec deux enfants et une épouse au même salaire, le couple verse 142 € de cotisations par mois (71 € chacun) et touche 142 € d'allocations. Selon elle, c'est « le circuit le plus absurde » : on prend l'argent, on le fait passer par des administrations, et on le rend, moins les frais.
+- <strong>Chômage :</strong> après 42 ans de travail et un an de chômage, il aurait cotisé près de 60 000 € pour toucher environ 18 000 €.
+- <strong>Impôt sur le revenu :</strong> il est calculé sur un « net imposable » plus haut que ce qu'on touche (de 150 € dans l'exemple), car la part de mutuelle payée par l'employeur et une partie de la CSG sont incluses dans la base. Elle parle d'« impôt sur l'impôt ».</p>
+<h2 id="s4">2. Les trois lois de l'enquêteur</h2>
+<p>L'autrice pose trois règles à garder en tête pendant toute l'enquête.</p>
+<ol>
+<li><strong>Vous êtes la seule ressource de l'État.</strong> Tout ce que l'État distribue a d'abord été prélevé chez les contribuables. Même les bâtiments et les routes ont été payés par des générations d'impôts. Et si l'État dépense sans taxer, il le fait par l'inflation ou la dette, que quelqu'un paiera un jour.</li>
+<li><strong>Le pouvoir d'achat, c'est ce que l'État ne vous prend pas, pas ce qu'il vous donne.</strong> Les chèques, primes et bonus sont des cadeaux financés avec votre argent, et il en revient toujours moins qu'il n'en est parti : il faut payer ceux qui collectent, instruisent les dossiers et contrôlent. Exemples de dispositifs cités en 2023 : 2 milliards d'allocation de rentrée scolaire, 1,63 milliard de chèque énergie, 1,6 milliard de bonus écologique.</li>
+<li><strong>Dépenser plus n'améliore pas forcément les résultats.</strong> Exemple : lors d'un débat, l'ancien ministre de la Justice Éric Dupond-Moretti lui répond que son bilan est excellent, car il a augmenté de 32 % le budget de son ministère en quatre ans. Elle rétorque que les Français lui demandent moins de délinquance et des jugements plus rapides. Elle cite le budget de la justice (de 8 à 12,5 milliards en dix ans) alors que les délais s'allongent.</li>
+</ol>
+<p>Elle ajoute un avertissement : personne ne « rendra » l'argent déjà pris, car il a été dépensé. Les candidats qui promettent de « rendre du pouvoir d'achat » le reprendront ailleurs. Il faut agir sur les dépenses.</p>
+<h2 id="s5">3. La victime : le contribuable</h2>
+<ul>
+<li><strong>Le poids des prélèvements.</strong> Les prélèvements obligatoires (impôts, taxes, cotisations) atteignent selon elle 45 % de la richesse produite chaque année (le PIB, environ 3 000 milliards d'euros), contre 25 % aux États-Unis, 27 % en Suisse, 33 % au Royaume-Uni, environ 40 % en Allemagne. Elle traduit : on travaille pour l'administration à partir du 16 de chaque mois.</li>
+<li><strong>La jungle des impôts.</strong> Elle cite 438 impôts, taxes et cotisations (inventaire de la Fondation Ifrap), 465 niches fiscales, et une entreprise française qui doit payer 66 taxes, contre 17 en Allemagne et 5 au Royaume-Uni. Elle note aussi qu'une taxe supprimée depuis 2003 figurait encore dans le budget 2025, pour 1 268 € de recettes.</li>
+<li><strong>Les droits de succession : « la dernière ponction ».</strong> Cet impôt (jusqu'à 45 % en ligne directe selon elle) naît en 1791. Elle donne des cas concrets : la nièce qui reçoit les économies d'une personne sans enfant et en abandonne 55 % à l'État. Elle observe que le rendement a plus que doublé en douze ans (de 7 à 16,6 milliards) parce que l'abattement de 100 000 € par enfant n'a pas été relevé depuis 2012.</li>
+<li><strong>« Où va l'argent de nos impôts ? »</strong> C'est la question des Gilets jaunes en 2018. Elle écarte plusieurs hypothèses : ce n'est ni de bons services publics (hôpitaux saturés, déserts médicaux, ponts en mauvais état), ni un excédent (la France a le déficit public le plus élevé d'Europe selon elle), ni un enrichissement des Français (le niveau de vie baisse, tandis que celui de leurs voisins monte). Conclusion : l'argent est gaspillé. La suite montre comment.</li>
+</ul>
+<h2 id="s6">4. Les preuves : quatre « affaires » concrètes</h2>
+<p>Pour chaque preuve, l'autrice raconte une scène vécue par Nicolas, puis « suit l'argent », puis propose sa résolution.</p>
+<p><strong>Affaire 1, la santé (« J'attends six heures aux urgences »).</strong> Un mardi soir, la fille de Nicolas a 40 de fièvre, le médecin traitant est en vacances, SOS Médecins est saturé : ils attendent six heures et repartent avec un simple diagnostic de virus. Elle suit les 439 € mensuels : la collecte (Urssaf, 15 000 personnes) en prélève environ 5, l'Assurance-maladie (82 000 personnes) environ 20, la fraude (4,5 milliards par an selon la Cour des comptes) environ 7, les agences régionales de santé environ 2. À l'hôpital, près d'un agent sur trois ne soigne pas (direction, informatique, qualité, logistique, entretien), ce qui laisse environ 270 € pour le soin. Elle ajoute que la paperasse dévore encore le temps des soignants. Résultat final selon elle : environ 135 € de soin direct sur 439 €, soit à peine un tiers.
+<em>Sa résolution :</em> supprimer les agences régionales de santé, rendre le pouvoir aux médecins dans les hôpitaux (l'exemple cité est Valenciennes, où l'administratif pèse 5 % du budget contre près de 30 % ailleurs, et où l'hôpital est à l'équilibre depuis huit ans), supprimer le numerus clausus (la limite du nombre d'étudiants admis en médecine) et revaloriser les salaires des soignants de 10 %.</p>
+<p><strong>Affaire 2, l'école (« Mon fils ne sait pas lire »).</strong> Léo, 12 ans, le fils de Nicolas, écrit « il a manger » et ne sait plus distinguer un verbe d'un nom : on l'apprend au conseil de classe. Elle suit les 240 € mensuels du foyer : plus de 22 milliards du budget (87 milliards) paient les retraites d'anciens fonctionnaires, et 332 800 des 1,2 million d'agents ne sont pas enseignants. Elle accuse aussi : six ministres depuis 2017, le collège unique hérité de 1975, et une « doctrine pédagogiste » (l'enfant construit son propre savoir) qui, selon elle, est contredite par les neurosciences. Elle cite des pays qui réussissent mieux avec une pédagogie plus structurée (Singapour, Estonie, Pologne). Elle évoque aussi des témoignages reçus par son initiative « Parents vigilants » sur des cours qu'elle juge militants.
+<em>Sa résolution :</em> programmes centrés sur les savoirs de base, évaluations nationales rigoureuses, bac exigeant, classes de niveau, autorité du professeur, fin des associations militantes à l'école, liberté de choisir son école publique ou privée, et salaires des professeurs augmentés de 10 %.</p>
+<p><strong>Affaire 3, la sécurité (« J'ai peur le soir »).</strong> Scène racontée : un vendredi soir, Nicolas entend des cris en bas de l'immeuble, scooters sans plaque, un appel au 17 sans patrouille disponible. Chiffres cités : en dix ans, +70 % de violences physiques, les tentatives d'homicide doublées, les viols et tentatives de viol multipliés par plus de trois ; le budget sécurité est passé de 18 à 26 milliards. Selon elle, presque tout le budget de la police part en salaires, ce qui ne laisse que quelques euros par mois pour le matériel : d'où des policiers qui achètent une partie de leur équipement. Elle ajoute que 2 500 postes de policiers actifs sont occupés par de l'administratif. Elle pointe la récidive (40 % des condamnés pour délit en seraient), les peines aménagées, des délais de jugement de deux ans, et des prisons pleines (78 509 détenus pour 61 869 places).
+<em>Sa résolution :</em> simplifier la procédure pénale, déployer la vidéosurveillance « augmentée », rétablir les peines planchers, supprimer le juge de l'application des peines pour que la peine prononcée soit la peine exécutée, construire 100 000 places de prison (elle cite le Salvador qui en aurait construit 40 000 en sept mois) et expulser les détenus étrangers.</p>
+<p><strong>Affaire 4, l'immigration (« Je vis dans un pays sans frontières »).</strong> Elle dit avoir vu le phénomène de près (ambassade de France en Libye et en Tunisie, préfecture, centres de rétention). Elle estime que l'immigration est organisée comme un « business » : les passeurs comparent les politiques publiques des pays européens et choisissent le plus généreux. Elle cite : près de 500 000 personnes qui arrivent en France chaque année ; un coût net de 41 milliards d'euros par an (étude de l'Observatoire de l'immigration et de la démographie) ; 15 à 20 milliards d'aides sociales non contributives (qui ne demandent pas d'avoir cotisé) versées à des étrangers ; 1,3 milliard pour l'aide médicale d'État (soins des étrangers en situation irrégulière) ; environ 130 000 obligations de quitter le territoire (OQTF) par an, dont 11,4 % exécutées. Elle ajoute que, selon elle, une main-d'œuvre abondante et bon marché n'incite pas les entreprises à se moderniser.
+<em>Sa résolution :</em> « arrêter » l'immigration de masse (pas seulement la réguler), supprimer l'AME, réserver les aides non contributives aux Français, conditionner les visas à la reprise des expulsés par les pays d'origine, et cesser de financer les associations qui attaquent les expulsions en justice.</p>
+<h2 id="s7">5. Le préjudice : ce qu'on a perdu sans le voir</h2>
+<p>Elle reprend une idée juridique : le préjudice, ce n'est pas seulement ce qu'on vous a pris, c'est aussi ce que vous auriez dû gagner et ne gagnerez jamais. Elle cite Bastiat : un bon économiste tient compte de l'effet qu'on voit et de ceux qu'il faut prévoir.</p>
+<ul>
+<li><strong>L'énergie.</strong> Selon elle, la France aurait pu être le « Qatar de l'électricité » grâce au nucléaire, mais en a perdu l'avantage. La facture de Nicolas est passée d'environ 1 200 € en 2014 à 2 248 € en 2024. Elle accuse trois « vols » : l'abandon du réacteur Superphénix en 1997 (15 milliards de francs), la vente des turbines Arabelle à General Electric en 2014 (que l'État a dû racheter), la fermeture de la centrale de Fessenheim en 2020. Elle pointe aussi près de 11 milliards par an de soutien aux énergies renouvelables (selon la Cour des comptes).
+<em>Résolution 5 :</em> commander 8 EPR (réacteurs récents), ne plus signer de nouvelles subventions aux renouvelables (8 milliards par an), sortir de l'ordre de mérite européen de l'électricité si Bruxelles refuse de changer les règles.</li>
+<li><strong>L'industrie.</strong> De 22 % de la richesse en 1980 à moins de 10 % en 2024 (l'Allemagne est restée à 22 %). Elle cite Pechiney, Alcatel-Lucent, Arcelor, Lafarge, passés sous contrôle étranger. Son diagnostic : c'est l'État qui a rendu les usines non rentables (charges, impôts de production, normes, énergie chère), pas la mondialisation. Elle raconte aussi une histoire vécue en préfecture, à Mourenx : une usine Sanofi qui rejetait des fumées colorées mais fabriquait un médicament vital pour des milliers d'épileptiques. Le préfet l'a laissée tourner en la mettant en conformité par étapes, plutôt que d'appliquer le principe de précaution à la lettre.
+<em>Résolution 6 :</em> supprimer les impôts de production (16 milliards), simplifier les normes, baisser les impôts sur le travail, énergie abondante.</li>
+<li><strong>Le numérique.</strong> « Colonie numérique » : téléphone, cloud, réseaux, IA sont américains ou chinois. Elle soutient que l'innovation vient du privé, pas de l'État (Internet, smartphone, IA), et que les projets d'État ont échoué (Minitel, Quaero pour 600 millions, Gaia-X, « cloud souverain »).
+<em>Résolution 7 :</em> pas de projets technologiques d'État, passer des subventions à la commande publique (acheter des produits précis aux entreprises), garantir la sécurité juridique aux investisseurs.</li>
+<li><strong>Les entrepreneurs.</strong> Pour elle, ce sont des héros « traités en suspects » : taxés avant d'avoir gagné un centime, noyés de formulaires, punis à l'embauche. Beaucoup partent à l'étranger.</li>
+<li><strong>La dette.</strong> 3 500 milliards d'euros (environ 50 000 € par Français), en déficit chaque année depuis 1974. Elle ironise : pour rembourser la dette ajoutée sous Bruno Le Maire (1 100 milliards), il faudrait faire la plonge pendant 62 millions d'années. Les intérêts : 65 milliards en 2025, soit 72 % des recettes de l'impôt sur le revenu et environ 970 € par habitant.</li>
+<li><strong>Les coûts invisibles.</strong> Exemple : la voiture autonome. Environ 3 200 personnes meurent chaque année sur les routes de France ; si une technologie réduisait ce chiffre de moitié, ce seraient 1 500 vies sauvées par an. Pourtant, selon elle, aucun journal ne titre sur les morts « invisibles » de ce que le principe de précaution interdit. Elle cite aussi les départs à l'étranger : environ 15 000 jeunes diplômés de grandes écoles démarrent leur carrière hors de France chaque année.</li>
+</ul>
+<h2 id="s8">6. Les suspects écartés (neuf fausses pistes)</h2>
+<p>Un bon enquêteur écarte d'abord les mauvais coupables. Voici ses verdicts.</p>
+<ol>
+<li><strong>Les milliardaires : non-lieu.</strong> Même en confisquant la fortune de Bernard Arnault, Vincent Bolloré et François Pinault (195 milliards selon Forbes), on couvrirait à peine un an de déficit (170 milliards), puis les entreprises disparaîtraient. Elle cite la courbe de Laffer : au-delà d'un certain niveau d'impôt, taxer plus fait baisser les recettes. Elle critique la taxe Zucman (taxe sur le patrimoine) qui forcerait selon elle les entrepreneurs à vendre des parts de leur entreprise.</li>
+<li><strong>Le marché : non-lieu.</strong> Quand l'État force les prix, des effets pervers apparaissent. Exemple : à Paris, depuis l'encadrement des loyers de 2019, ils montent de 1,8 % par an contre 1,2 % avant, et plus de 50 000 logements ont quitté la location classique. Deuxième exemple : deux villes du Minnesota, Saint Paul (loyers plafonnés, permis de construire −79 %, loyers +1,8 % par an) et Minneapolis (construction libérée, loyers +0,7 % par an).</li>
+<li><strong>Les retraités : non-lieu.</strong> Le vrai problème est le système par répartition (les actifs paient les retraites des retraités). Elle calcule que 450 000 € cotisés pendant une carrière deviendraient plus de 1,5 million s'ils étaient placés à 5 % par an. Démographie : en 2044, environ 620 000 jeunes entreront sur le marché du travail contre 885 000 départs en retraite, soit 265 000 cotisants en moins. Les retraites pèsent 400 milliards, soit un quart environ de la dépense publique : donc 76 % des dépenses n'en dépendent pas.
+<em>Résolution 8 :</em> passer progressivement à la capitalisation (chacun épargne pour sa propre retraite), sans que personne ne cotise plus qu'aujourd'hui, financé par des économies et la vente de logements sociaux à leurs occupants ; sur plus de vingt ans.</li>
+<li><strong>L'Union européenne : complice, pas coupable principal.</strong> La France verse 28 milliards par an (7 à 9 milliards de plus qu'elle ne reçoit). Revenir à l'ancien budget européen économiserait environ 14 milliards, une part faible du déficit. Beaucoup de pays dans l'UE font mieux que la France avec les mêmes règles ; elle pointe la « surtransposition » (la France durcit les directives européennes).</li>
+<li><strong>La mondialisation : non-lieu.</strong> La France est passée d'un excédent commercial de 7 milliards en 2000 à un déficit d'environ 70 milliards, alors que l'Allemagne, l'Italie ou les Pays-Bas restent excédentaires. Elle accuse les 35 heures, la retraite à 60 ans, les charges sur les salaires et les normes.</li>
+<li><strong>L'immigration : une cause partielle.</strong> Elle précise que ce n'est pas la cause de tout : le coût (41 milliards) est loin des 170 milliards de déficit. Arrêter l'immigration de masse est « nécessaire mais pas suffisant ».</li>
+<li><strong>La conjoncture : non-lieu.</strong> Cinquante ans de déficits, ce n'est plus de la conjoncture mais de la structure.</li>
+<li><strong>Le président de la République : non-lieu.</strong> La dette a augmenté sous chacun : +50 % sous Sarkozy (1 277 → 1 922 milliards), +19 % sous Hollande (→ 2 280), +54 % sous Macron (→ plus de 3 500).</li>
+<li><strong>Les Français : non-lieu.</strong> Ils sont victimes d'un système où il est rationnel de demander des aides.</li>
+</ol>
+<h2 id="s9">7. L'audience : six accusés</h2>
+<p><strong>Accusé n° 1, la bureaucratie.</strong> Elle distingue l'administration utile de l'« esprit bureaucratique » (des services qui créent du travail les uns pour les autres). Exemple : une usine Renault du Nord envoyait chaque semaine à la préfecture un rapport de 100 pages, jeté à la poubelle. Quand un nouvel agent a demandé pourquoi, on a découvert que cette obligation datait de la Seconde Guerre mondiale et que personne ne l'avait supprimée en 50 ans. Autre exemple : un chantier arrêté par l'inspection du travail pour un stock de papier toilette jugé insuffisant. Elle compare cette tendance à celle des pays communistes, tout en précisant que la France n'en est pas là.
+<em>Mot d'ordre :</em> ramener l'administration à un serviteur, pas un maître.</p>
+<p><strong>Accusé n° 2, la dépense publique (affaire 9).</strong> 1 714 milliards en 2025 : plus que le PIB de l'Espagne ; 25 000 € par habitant ; 57 % du PIB (Allemagne 49 %, Suède 47 %, Suisse 31 %, Irlande 22 %). Pourquoi ? Les ministres sont jugés sur leur budget et chacun défend son enveloppe. Selon Friedman, dépenser « l'argent d'autrui pour autrui » est la situation où l'on regarde le moins à la dépense. Elle propose une grille de trois questions pour chaque dépense : sert-elle réellement aux Français ? Faut-il que ce soit l'État qui la fasse ? Son coût est-il dans la moyenne de pays qui font aussi bien ? Elle distingue quatre types de gaspillage :
+- <strong>Les gabegies :</strong> l'Ugap, la centrale d'achat public (machine à café à 60 € vendue 160 € à une mairie) ; la « braderie de fin d'année » (les administrations dépensent tout leur budget en décembre pour ne pas le voir baisser) ; l'aide au développement (14 milliards par an, dont 371 millions à la Chine entre 2018 et 2020) ; une fête de bicentenaire de la Caisse des dépôts à 2,6 millions d'euros.
+- <strong>Les structures inutiles :</strong> plus de 1 100 agences, organismes, autorités et instances au niveau national, dont le Conseil national du bruit et le CESE (34,4 millions par an).
+- <strong>Les dispositifs contre-productifs :</strong> subventions à l'industrie qui se désindustrialise, aides de l'Ademe, MaPrimeRénov' (la moitié des dossiers refusés pour vice de forme selon elle).
+- <strong>Ce que le privé ferait aussi bien :</strong> France Travail (55 000 agents, dont 22 000 chargés de rapprocher offres et demandes d'emploi, ce que font des sites privés) ; l'audiovisuel public (4 milliards, soit 130 € par foyer et par an).
+<em>Résolution 9 :</em> dépenser moins pour taxer moins, en même temps, avec un budget « à base zéro » (on repart d'une feuille blanche), les économies chiffrées avant l'élection, et des ministres jugés sur leurs économies. Elle liste 24 mesures pour plus de 130 milliards d'économies, par exemple : ne pas remplacer 800 000 départs administratifs (40 milliards), réserver les prestations non contributives aux Français (15 à 20 milliards), supprimer l'aide au développement (14 milliards), l'Ademe, l'Anah, la politique de la Ville (8 milliards), privatiser l'audiovisuel public (4 milliards).</p>
+<p><strong>Accusé n° 3, l'élu clientéliste (affaire 10).</strong> Le clientélisme, c'est de l'argent public utilisé pour récompenser ceux qui voteront pour vous. Elle cite : 23 milliards par an de subventions aux associations, plus que le budget de la police. À Paris, 310 millions versés en 2024, dont plus de 100 millions qu'elle juge supprimables après avoir examiné 2 830 lignes. Elle montre une carte : dans les arrondissements très à gauche, 77 € de subventions par habitant ; moyennement, 40 € ; peu, 11 €. Elle évoque aussi les passe-droits pour une place en crèche ou un logement social.
+<em>Résolution 10 :</em> attribuer crèches et logements via un site transparent aux règles publiques, sans pouvoir discrétionnaire de l'élu.</p>
+<p><strong>Accusé n° 4, les fonctionnaires, « hommes de main malgré eux » (affaire 11).</strong> 5,9 millions d'agents (un actif sur cinq), contre 44 000 officiers sous Louis XIV. Elle précise que la plupart sont dévoués et eux aussi victimes de la machine (80 % éprouvent un sentiment d'absurdité). Son calcul : seulement environ 2,2 millions exercent des métiers « essentiels » (enseignants, policiers, soignants, militaires, magistrats…), donc 3,7 millions (63 %) font autre chose, souvent de l'administration de l'administration. Exemples : 1 298 agents au ministère du Travail pour « prévoir l'impact des restructurations » ; 30 000 des 100 000 salariés de l'AP-HP sont administratifs ; la Mairie de Paris a 400 communicants pour 207 agents aux égouts ; le nombre d'agriculteurs a été divisé par trois depuis 1980 alors que les effectifs du ministère de l'Agriculture ont doublé ; seuls 12 fonctionnaires d'État licenciés pour insuffisance professionnelle en 2024.
+<em>Résolution 11 :</em> ne pas remplacer les départs naturels (470 000 par an) dans les administrations non essentielles, au cas par cas, sans licenciements massifs ; mettre fin à l'« invirabilité » ; et utiliser l'IA pour automatiser des tâches (par exemple instruire un permis de construire) pour environ 5 milliards d'économies.</p>
+<p><strong>Accusé n° 5, la folie normative (affaire 12).</strong> « Nul n'est censé ignorer la loi » est devenu « nul ne peut connaître la loi ». Selon elle, à l'ENA, la « légistique » (l'art de rédiger des textes) compte beaucoup, et les ministres, députés et hauts fonctionnaires sont récompensés pour créer des règles, jamais pour en supprimer. Le droit français compterait 48 millions de mots (doublés en vingt ans), 67 000 pages publiées par an au Journal officiel et 78 codes. Comparaison : le Code du travail français fait plus de 4 000 pages, contre 49 en Suisse (elle précise que les conditions de travail y sont comparables). Exemple : pour ouvrir une boulangerie, il faut des dizaines d'autorisations, déclarations et normes. Elle estime le coût de la complexité à 100 milliards par an.
+<em>Résolution 12 :</em> un « Napoléon numérique » : à l'image du Code civil de 1804, passer en revue tout le droit avec moins de dix juristes et des outils d'IA, supprimer les doublons, consacrer la moitié du temps du Parlement à abroger, interdire la surtransposition, récompenser ceux qui simplifient.</p>
+<p><strong>Accusé n° 6, le système social (affaire 13).</strong> Elle affirme : « il n'y a pas d'assistés, il y a un système vicié ». À l'origine (1945), un filet de sécurité ; aujourd'hui, 1 200 dispositifs d'aides. Son exemple : un jeune de 23 ans, avec 18 mois de RSA, à qui on propose un CDI au Smic. Sans travailler : environ 650 € de RSA, 270 € d'aide au logement, transports gratuits, santé gratuite, et diverses aides. En travaillant : environ 1 440 € nets et une prime d'activité de 175 €, mais des avantages perdus. Pour elle, la « calculette » lui dit que le travail rapporte peu. Elle évoque aussi la fraude sociale : entre 13-14 milliards (Haut Conseil du financement de la protection sociale) et 50 milliards (estimation d'un magistrat, Charles Prats).
+<em>Résolution 13 :</em> supprimer la CSG sur les salaires (environ +165 € par mois au Smic), limiter le RSA à trois ans pour ceux qui peuvent travailler (4,8 milliards), croiser les fichiers contre la fraude, réserver les aides non contributives aux Français. La solidarité reste entière pour ceux qui ne peuvent pas travailler.</p>
+<h2 id="s10">8. Les complices : école, université, médias</h2>
+<p>Elle se demande comment ce système a pu durer si longtemps. Sa réponse : un « univers favorable » d'idées. Exemple qu'elle donne : au dernier scrutin présidentiel, le Parti socialiste a eu 1,75 % des voix, pourtant d'anciens responsables socialistes présideraient la Cour des comptes, le Conseil constitutionnel, l'Arcom, etc. Elle y voit un déséquilibre idéologique dans les institutions.
+- <strong>L'école (complice 1).</strong> Aucune heure sur l'entreprise, le bulletin de salaire ou la création de richesse ; manuels et revues d'inspiration de gauche (elle cite <em>Alternatives économiques</em>) présentés comme neutres.
+- <strong>L'université (complice 2, affaire 14).</strong> Elle raconte avoir étudié l'économie à la Sorbonne (Tolbiac) : « Keynes et Marx », presque jamais Hayek, Friedman, Schumpeter ou Bastiat. <em>Résolution 14 :</em> supprimer vraiment le numerus clausus en médecine, en créer un dans les filières où il y a trop de diplômés par rapport aux emplois (sociologie), rapprocher les universités des entreprises.
+- <strong>Les médias et la culture d'État (complice 3, affaire 15).</strong> L'audiovisuel public (4 milliards par an), la presse (près de 400 millions d'aides directes et indirectes), le cinéma (700 millions du CNC), les théâtres et associations subventionnés. <em>Résolution 15 :</em> privatiser l'audiovisuel public, supprimer l'Arcom, ne plus financer les associations militantes.</p>
+<h2 id="s11">9. La défense : six objections et leurs réponses</h2>
+<p><strong>« Vous n'y arriverez pas. »</strong> Elle admet que Juppé (1995), Sarkozy et Macron ont échoué, mais pense que c'est faute de méthode. Elle cite des pays qui ont réussi : réformes Hartz en Allemagne, redressement suédois des années 1990, Canada (25 % des effectifs fédéraux supprimés en cinq ans), de Gaulle en 1958. Quatre leviers : un mandat clair obtenu à l'élection, des référendums, une équipe de dix ministres jugés sur résultats, et la vitesse dans les six premiers mois.</p>
+<p><strong>« Les hauts fonctionnaires neutraliseront tout. »</strong> Pour elle, la haute administration peut ralentir ou vider les réformes. Elle veut remplacer dès le premier mercredi du mandat environ 70 hauts responsables (directeurs du Budget, du Trésor, des Finances publiques, de la police, etc.) par des personnes adhérant au programme, évaluées publiquement sur des indicateurs (par exemple le taux d'exécution des OQTF pour le directeur général des Étrangers en France). Elle cite le « spoils system » américain.</p>
+<p><strong>« L'Europe nous empêchera. »</strong> Elle répond que la France, deuxième contributeur net, est en position de force mais envoie des négociateurs trop conciliants. Sa méthode : des représentants durs, et un ultimatum de trois mois à Bruxelles (« modifiez le texte ou nous cessons de l'appliquer »). Elle cite l'Espagne et le Portugal en 2022 sur le marché de l'électricité.</p>
+<p><strong>« Les juges censureront tout. »</strong> Elle estime que le Conseil constitutionnel et le Conseil d'État sont devenus des pouvoirs politiques sans légitimité d'élection. Réponses : le référendum (article 11 de la Constitution) donnerait une force que les juges ne pourraient pas contester, et le Parlement pourrait maintenir une loi censurée à la majorité des trois cinquièmes (comme la clause dérogatoire du Canada). Elle veut aussi arrêter de financer les associations qui attaquent l'État en justice.</p>
+<p><strong>« Les grèves bloqueront tout. »</strong> Elle pense que Juppé a échoué parce que sa réforme n'avait pas été annoncée devant les électeurs. Si les réformes sont approuvées par référendum, une grève bloque le peuple, pas un gouvernement isolé. Elle propose d'arrêter les 141 millions de subventions aux syndicats, un service minimum garanti et un préavis plus long dans les services essentiels, et cite l'exemple de la préparation de Margaret Thatcher face aux mineurs en 1984.</p>
+<p><strong>« Les Français auront peur. »</strong> Elle répond par des sondages : 91 % pensent que le travail ne paie pas assez, 81 % ne font pas confiance aux politiques pour dire la vérité sur les finances publiques, 87 % s'inquiètent de la dette pour les générations futures, 68 % voteraient pour un candidat proposant une « thérapie de choc » (déficit zéro, baisse des dépenses et des impôts). Sa distinction clé : les Français refusent le <strong>sacrifice</strong> (donner sans rien recevoir), pas l'<strong>effort</strong> (qu'on accepte quand on en voit le bénéfice). Exemple : en 2025, François Bayrou a proposé de faire travailler le lundi de Pâques pour rapporter 4 milliards d'euros à l'État, idée rejetée massivement. Son programme se veut un « plan d'enrichissement » : chaque euro économisé revient dans la poche des travailleurs.</p>
+<h2 id="s12">10. Le verdict</h2>
+<p>Le livre se termine sur un faux jugement rendu par « le peuple français », qui déclare le casse « constitué », rejette les fausses pistes (milliardaires, marché, retraités, Europe, mondialisation, immigrés seuls, conjoncture, Français), retient les coupables qu'elle a identifiés (bureaucratie, dépense hors de contrôle, élus clientélistes, inflation de normes, incitations inversées) et ordonne les quinze résolutions, soumises à référendum. Elle conclut que ce document est une fiction, mais que « son exécution ne dépend que de nous ». Dernier message : le lecteur est entré dans l'enquête en victime et doit en sortir en juge, c'est-à-dire en choisissant qui portera ces mesures à la tête de l'État.</p>
+<h2 id="s13">Les 15 affaires et leurs résolutions en un coup d'œil</h2>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Sujet</th>
+<th>Problème identifié par l'autrice</th>
+<th>Solution proposée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Santé</td>
+<td>L'argent s'arrête dans l'administration, pénurie de médecins</td>
+<td>Supprimer les ARS, pouvoir aux soignants, fin du numerus clausus</td>
+</tr>
+<tr>
+<td>2</td>
+<td>École</td>
+<td>Plus de budget mais un niveau en baisse</td>
+<td>Savoirs fondamentaux, évaluations, autorité, liberté de choisir son école</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sécurité</td>
+<td>Violences en hausse, peines non exécutées, prisons pleines</td>
+<td>Simplifier la procédure, peines planchers, 100 000 places de prison</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Immigration</td>
+<td>Coût élevé, expulsions rarement exécutées</td>
+<td>Arrêter l'immigration de masse, supprimer l'AME, aides réservées aux Français</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Énergie</td>
+<td>Nucléaire affaibli, prix en hausse</td>
+<td>8 EPR, fin des subventions aux renouvelables, sortir du marché européen si besoin</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Industrie</td>
+<td>Désindustrialisation, charges et normes</td>
+<td>Supprimer les impôts de production, simplifier</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Numérique</td>
+<td>Dépendance aux géants américains et chinois</td>
+<td>Commande publique au lieu de subventions, pas de projets d'État</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Retraite</td>
+<td>Répartition défavorable, démographie</td>
+<td>Passage progressif à la capitalisation</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Dépense publique</td>
+<td>1 714 milliards, gaspillages</td>
+<td>Dépenser moins pour taxer moins, 24 mesures, suppression de la CSG sur le travail</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Clientélisme</td>
+<td>Subventions aux associations, passe-droits</td>
+<td>Attribution transparente des places en crèche et logements</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Fonctionnaires</td>
+<td>63 % hors missions essentielles</td>
+<td>Non-remplacement ciblé, fin de l'invirabilité, IA</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Normes</td>
+<td>48 millions de mots de droit</td>
+<td>« Napoléon numérique », interdire la surtransposition</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Système social</td>
+<td>Le travail ne rapporte pas assez, fraude</td>
+<td>Supprimer la CSG, RSA limité à 3 ans, croiser les fichiers</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Université</td>
+<td>Pensée unique, filières sans débouchés</td>
+<td>Numerus clausus en sociologie, lien avec les entreprises</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Médias et culture</td>
+<td>Argent public pour une vision orientée</td>
+<td>Privatiser l'audiovisuel public, supprimer l'Arcom</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s14">Concepts clés en un coup d'œil</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Définition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prélèvements obligatoires</td>
+<td>Tout ce que l'État et la Sécurité sociale prélèvent (impôts, taxes, cotisations). Selon l'autrice : 45 % du PIB en France.</td>
+</tr>
+<tr>
+<td>PIB</td>
+<td>La richesse produite par le pays en un an (environ 3 000 milliards d'euros).</td>
+</tr>
+<tr>
+<td>Dépense publique</td>
+<td>Tout ce que dépensent l'État, la Sécurité sociale et les collectivités : 1 714 milliards en 2025, soit 57 % du PIB selon elle.</td>
+</tr>
+<tr>
+<td>Déficit et dette</td>
+<td>Le déficit est ce qu'on dépense en trop sur une année (170 milliards). La dette est le cumul de tous les déficits (3 500 milliards).</td>
+</tr>
+<tr>
+<td>Cotisations salariales et patronales</td>
+<td>Deux colonnes du bulletin de paie : l'autrice estime que les deux sont prélevées sur le travail du salarié.</td>
+</tr>
+<tr>
+<td>CSG</td>
+<td>Contribution sociale généralisée : un impôt sur les revenus. Elle propose de la supprimer sur les revenus du travail.</td>
+</tr>
+<tr>
+<td>Répartition et capitalisation</td>
+<td>Dans la répartition, les actifs paient les retraités. Dans la capitalisation, chacun épargne et place son argent pour sa retraite.</td>
+</tr>
+<tr>
+<td>Courbe de Laffer</td>
+<td>Idée selon laquelle, au-delà d'un certain taux, augmenter l'impôt fait baisser les recettes.</td>
+</tr>
+<tr>
+<td>Religion des moyens</td>
+<td>Juger une politique sur l'argent dépensé plutôt que sur les résultats obtenus.</td>
+</tr>
+<tr>
+<td>Budget à base zéro</td>
+<td>Refaire le budget ligne par ligne depuis une feuille blanche, sans partir de celui de l'année précédente.</td>
+</tr>
+<tr>
+<td>Surtransposition</td>
+<td>Quand la France durcit une directive européenne en l'appliquant.</td>
+</tr>
+<tr>
+<td>Commande publique et subvention</td>
+<td>Une subvention donne de l'argent à une entreprise. Une commande publique lui achète un produit précis. Elle préfère la seconde.</td>
+</tr>
+<tr>
+<td>OQTF</td>
+<td>Obligation de quitter le territoire français, décision d'expulsion d'un étranger.</td>
+</tr>
+<tr>
+<td>AME</td>
+<td>Aide médicale d'État : soins pris en charge pour les étrangers en situation irrégulière.</td>
+</tr>
+<tr>
+<td>Numerus clausus</td>
+<td>Limite du nombre d'étudiants admis dans une filière (ici, médecine).</td>
+</tr>
+<tr>
+<td>Légistique</td>
+<td>L'art de rédiger des textes de loi et règlements, enseigné à l'ENA.</td>
+</tr>
+<tr>
+<td>Spoils system</td>
+<td>Pratique américaine consistant à remplacer les hauts responsables de l'administration à chaque changement de pouvoir.</td>
+</tr>
+<tr>
+<td>Effort et sacrifice</td>
+<td>Effort : on le fait quand on en voit le bénéfice. Sacrifice : on donne sans rien recevoir. Selon elle, les Français refusent le second, pas le premier.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s15">Mise en pratique</h2>
+<ul>
+<li><strong>Lire sa fiche de paie autrement :</strong> repérer le coût total pour l'employeur, ajouter les deux colonnes de cotisations, et comparer à ce qui arrive sur le compte.</li>
+<li><strong>Se demander « pour quel résultat ? »</strong> chaque fois qu'un responsable annonce un budget record, un plan à tant de milliards ou une nouvelle loi.</li>
+<li><strong>Appliquer sa grille de trois questions à une dépense publique :</strong> sert-elle vraiment ? Faut-il que ce soit l'État qui la fasse ? Son coût est-il comparable à celui d'autres pays ?</li>
+<li><strong>Regarder le niveau des dépenses publiques,</strong> plutôt que les promesses sur les impôts, pour juger un programme.</li>
+<li><strong>Se méfier des cadeaux et des chèques :</strong> l'argent vient de la même poche, et il en revient moins qu'il n'en est parti.</li>
+<li><strong>Chercher la cause multiple plutôt que le coupable unique,</strong> une des leçons de la partie « suspects ».</li>
+<li><strong>Distinguer effort et sacrifice</strong> quand on entend un discours politique sur les réformes : qu'est-ce qui est demandé, et qu'est-ce qui revient ?</li>
+<li><strong>Repérer les coûts invisibles :</strong> ce qu'une règle empêche (une usine, une innovation, une embauche) est aussi un coût, même si personne ne le chiffre.</li>
+</ul>
+<h2 id="s16">Idées marquantes à retenir</h2>
+<ul>
+<li><strong>« Vous entrez dans l'enquête en victime, vous en sortirez en juge. »</strong> Le livre veut transformer le lecteur en citoyen informé, qui sait lire sa fiche de paie et les budgets.</li>
+<li><strong>Un casse sans complot.</strong> Elle insiste : personne n'a organisé un plan secret. C'est une chaîne de décisions, de lâchetés et de calculs sur quarante ans.</li>
+<li><strong>Le vrai niveau d'impôt, c'est le niveau de la dépense (Friedman).</strong> Ne pas payer aujourd'hui revient à payer demain par la dette ou l'inflation.</li>
+<li><strong>Ce qu'on voit et ce qu'on ne voit pas (Bastiat).</strong> Le coût d'une règle ou d'une taxe se mesure aussi à ce qu'elle empêche de naître.</li>
+<li><strong>Dépenser moins pour taxer moins, en même temps.</strong> Sa recette : baisser dépenses et impôts ensemble, car l'un sans l'autre étouffe l'économie ou creuse le déficit.</li>
+</ul></article><footer>Notes personnelles rédigées avec Claude à partir du livre : ce sont des résumés, pas le texte du livre.</footer></div><button class="up" id="up" aria-label="Haut de page">↑</button><script>var u=document.getElementById("up");addEventListener("scroll",function(){u.classList.toggle("show",scrollY>500)});u.onclick=function(){scrollTo({top:0})}</script></body></html>
