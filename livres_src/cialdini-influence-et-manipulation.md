@@ -2,7 +2,7 @@
 titre: Influence et manipulation
 auteur: Robert Cialdini
 annee: 1984
-couverture: img/cialdini.jpg
+couverture: cialdini.jpg
 slug: cialdini-influence-et-manipulation
 resume: Les six leviers qui nous font dire oui sans réfléchir (réciprocité, engagement, preuve sociale, sympathie, autorité, rareté), avec les expériences qui le prouvent et comment s'en défendre.
 ---
@@ -193,8 +193,10 @@ Or le monde va de plus en plus vite : les connaissances explosent, on change plu
 - **Devant une offre rare ou limitée**, demander si l’on veut l’objet pour l’usage (la rareté n’améliore rien) ou pour la possession (la rareté fixe alors un prix acceptable).
 - **Contre les faux signaux** (rires préenregistrés, faux témoignages, files d’attente artificielles), refuser le produit et le dire au fabricant, comme le recommande l’auteur.
 
-## Citations marquantes et limites
+## Idées marquantes à retenir
 
-**Citations.** Par respect du droit d’auteur, je garde une seule formule courte de Cialdini : pour Milgram, ses sujets n’étaient pas des monstres, « c’était vous et moi ». Deux idées du livre méritent d’être retenues en paraphrase : la cohérence nuisible est celle qui est « mal avisée » (Emerson, souvent cité à tort), et, selon Shakespeare cité dans le chapitre 5, la nature de la nouvelle « infecte le messager ».
-
-**Ce qui n’a pas été traité.** Le PDF fait 663 pages ; j’ai lu l’introduction, les sept chapitres et l’épilogue, et laissé de côté les notes et l’index (pages 619 et suivantes). Les encadrés « Témoignages » sont résumés ou omis quand ils n’apportent rien de plus. L’archive contenait aussi un fichier JPG de 20 Mo, que je n’ai pas ouvert. Les chiffres et les études sont ceux rapportés par Cialdini ; je ne les ai pas vérifiés contre les publications d’origine, et certaines interprétations (suicides déguisés en accidents, analyse du comportement des supporters) restent des hypothèses de l’auteur.
+- **Les gens qui obéissent ne sont pas des monstres.** À propos de l’expérience de Milgram (obéir à l’autorité jusqu’à faire souffrir quelqu’un), Cialdini insiste : les participants, « c’était vous et moi ».
+- **La cohérence n’est pas un défaut en soi.** Emerson la critiquait seulement quand elle est « mal avisée » : s’entêter dans un choix qu’on sait mauvais juste pour rester fidèle à ce qu’on a dit.
+- **On en veut au messager.** Shakespeare disait que la nature de la nouvelle « infecte le messager » : celui qui apporte une mauvaise nouvelle est mal vu, même s’il n’y est pour rien.
+- **On ne peut pas se passer des raccourcis.** Le monde va trop vite pour tout analyser, donc les réflexes sont utiles. Le but n’est pas de les supprimer mais de repérer quand quelqu’un les détourne contre nous.
+- **Le meilleur signal d’alarme, c’est le malaise.** Quand on sent qu’on dit oui alors qu’on n’en a pas envie, on s’arrête et on se demande : « sachant ce que je sais, referais-je ce choix ? »
